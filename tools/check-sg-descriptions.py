@@ -3,8 +3,8 @@
 
 EC2 accepts a security group or security group rule description only if it is
 under 256 characters drawn from a-zA-Z0-9, space and ._-:/()#,@[]+=&;{}!$*.
-Nothing checks this at plan: `terraform validate`, the provider and a mocked
-`terraform test` all accept an apostrophe or an en dash, and the apply then
+Nothing checks this at plan: `terraform validate` and the provider both
+accept an apostrophe or an en dash, and the apply then
 fails half way through (vpc v2.9.0 did exactly that with "instance's").
 
 This scans every `description = "..."` inside the security group resources in

@@ -2,7 +2,7 @@
 #
 #   pre-commit run --all-files
 #
-# Deeper checks (validate, terraform test, tflint, trivy, checkov) run in CI —
+# Deeper checks (validate, tflint, trivy, checkov) run in CI —
 # see .github/workflows/modules.yml; secret scanning and workflow linting in
 # .github/workflows/security.yml. Hook revisions are pinned to commit SHAs.
 

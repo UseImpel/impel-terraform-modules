@@ -19,7 +19,7 @@ next version from it (Conventional Commits):
 ## Checklist
 
 - [ ] PR title is a Conventional Commit with the right type (it decides the version)
-- [ ] `terraform fmt -recursive`, `terraform validate` and (if the module has `tests/`) `terraform test` pass locally
+- [ ] `terraform fmt -recursive` and `terraform validate` pass locally
 - [ ] Module README updated for new/changed inputs and outputs
 - [ ] No account IDs, hostnames, secrets or environment values hard-coded (this repository is public)
 - [ ] Breaking changes are marked `!` / `BREAKING CHANGE:` and the migration is described above

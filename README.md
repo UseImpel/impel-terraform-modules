@@ -51,15 +51,14 @@ before release. Details: `AGENTS.md` and
 
 ## Checks
 
-CI runs, per module: `terraform fmt`, `terraform validate`, `terraform test`
-(modules with `tests/`), TFLint, Trivy (config), Checkov; and repo-wide:
+CI runs, per module: `terraform fmt`, `terraform validate`,
+TFLint, Trivy (config), Checkov; and repo-wide:
 gitleaks (full history), actionlint, zizmor and dependency review.
 
 ```sh
 pre-commit run --all-files
 terraform -chdir=modules/vpc init -backend=false
 terraform -chdir=modules/vpc validate
-terraform -chdir=modules/meets-service test
 tflint --recursive
 ```
 
