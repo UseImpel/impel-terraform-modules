@@ -143,9 +143,8 @@ Third parties and this estate's own security groups allowlist the NAT address
 **Security group descriptions.** EC2 accepts a security group or rule description only if it is
 under 256 characters from `a-zA-Z0-9`, space and `._-:/()#,@[]+=&;{}!$*`, and checks only at
 apply. v2.9.0's NAT egress rule had an apostrophe: it planned cleanly, then failed the apply after
-the NAT gateway was already gone (fixed in the next patch release). `tests/nat_mode.tftest.hcl`
-asserts on this module's rendered descriptions, and `tools/check-sg-descriptions.py` (run by CI)
-checks every module's literal ones.
+the NAT gateway was already gone (fixed in the next patch release).
+`tools/check-sg-descriptions.py` (run by CI) checks every module's literal descriptions.
 
 **Recovering from v2.9.0.** If a v2.9.0 apply failed on `nat_instance_all` and the rule was then
 added by hand, import it rather than letting the next apply create a duplicate (EC2 rejects a

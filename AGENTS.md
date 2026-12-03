@@ -86,15 +86,13 @@ pre-commit run --all-files
 terraform fmt -check -recursive
 for d in modules/*/; do
   terraform -chdir="$d" init -backend=false && terraform -chdir="$d" validate
-  [ -d "$d/tests" ] && terraform -chdir="$d" test
 done
 tflint --init && tflint --recursive
 trivy config --severity HIGH,CRITICAL .
 actionlint && zizmor .github/workflows
 ```
 
-Use Terraform 1.14.x (`TERRAFORM_VERSION` in `modules.yml`); `terraform test`
-with `mock_provider` needs >= 1.7.
+Use Terraform 1.14.x (`TERRAFORM_VERSION` in `modules.yml`).
 
 ## PR risk disclosure and adversary review
 

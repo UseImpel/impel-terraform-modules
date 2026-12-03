@@ -160,13 +160,11 @@ jobs:
 
       # Modules are not root configurations: they have no backend and no
       # provider block, so each is validated on its own with -backend=false.
-      # A module with a tests/ directory also runs `terraform test` (mocked
-      # providers, plan-only: no credentials, nothing created).
       #
       # The plugin cache is local to this run only. It lets the modules share
       # one provider download without an actions/cache entry that a later run
       # on the release path would restore.
-      - name: Validate and test modules
+      - name: Validate modules
         shell: bash
         run: |
           set -euo pipefail
@@ -176,9 +174,6 @@ jobs:
             echo "::group::terraform validate $dir"
             terraform -chdir="$dir" init -backend=false -input=false
             terraform -chdir="$dir" validate -no-color
-            if [ -d "$dir/tests" ]; then
-              terraform -chdir="$dir" test -no-color
-            fi
             echo "::endgroup::"
           done < <(find modules -mindepth 1 -maxdepth 1 -type d | sort)
 

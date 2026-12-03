@@ -48,8 +48,8 @@ data "aws_ami" "fck_nat" {
 # Security group and rule descriptions are validated by EC2 only at apply: they
 # must be under 256 characters from a-zA-Z0-9, space and ._-:/()#,@[]+=&;{}!$*
 # (no apostrophes, quotes or dashes other than a plain hyphen). A bad one plans
-# cleanly and then fails the apply half way through; tests/nat_mode.tftest.hcl
-# and tools/check-sg-descriptions.py check them before that.
+# cleanly and then fails the apply half way through; tools/check-sg-descriptions.py
+# checks them before that.
 resource "aws_security_group" "nat_instance" {
   count = local.nat_instance_mode ? 1 : 0
 
